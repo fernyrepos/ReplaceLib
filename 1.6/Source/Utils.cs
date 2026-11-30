@@ -250,6 +250,18 @@ namespace ReplaceLib
 			return def;
 		}
 
+		public static bool ReplacesStufflessDef(ThingDef mainDef)
+		{
+			foreach (var pair in thingGroupsByDefs)
+			{
+				if (pair.Value == mainDef && pair.Key != mainDef && !pair.Key.MadeFromStuff)
+				{
+					return true;
+				}
+			}
+			return false;
+		}
+
 		public static TerrainDef GetMainDef(this TerrainDef def)
 		{
 			if (def == null) return null;
