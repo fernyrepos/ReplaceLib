@@ -200,6 +200,10 @@ namespace ReplaceLib
 			if (def != null)
 			{
 				def = def.GetMainDef();
+				if (stuff == null && def.MadeFromStuff && Utils.ReplacesStufflessDef(def))
+				{
+					stuff = GenStuff.DefaultStuffFor(def);
+				}
 			}
 			if (stuff != null)
 			{
